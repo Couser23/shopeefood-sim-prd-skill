@@ -93,9 +93,9 @@ Aplikasi simulasi ini berjalan di sisi _client_ (React + Vite + Tailwind CSS) me
 
 |                   Repo 1 (PRD Only)                   |                Repo 2 (PRD + UX Skill)                |
 | :---------------------------------------------------: | :---------------------------------------------------: |
-| _(<img width="791" height="863" alt="image" src="https://github.com/user-attachments/assets/fc3db3f7-91ea-43c7-8f5c-7c56c83b9cf9" />
-)_ | _(<img width="422" height="1001" alt="image" src="https://github.com/user-attachments/assets/c462d012-4637-44a6-9612-16a1a13457e0" />
-)_ |
+| <img width="791" height="863" alt="image" src="https://github.com/user-attachments/assets/9817e11b-d07d-401a-8c70-2bbc0eb34529" />
+ | <img width="422" height="1001" alt="image" src="https://github.com/user-attachments/assets/2a85ac9f-78ad-4ec9-aa57-3c3a6cfab47f" />
+ |
 
 ---
 
