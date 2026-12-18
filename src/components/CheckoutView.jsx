@@ -70,8 +70,8 @@ export default function CheckoutView({
           <ArrowLeft className="h-4 w-4" />
         </button>
         <div className="min-w-0 flex-1">
-          <h1 className="text-[15px] font-bold text-slate-900">Checkout</h1>
-          <p className="truncate text-xs text-slate-500">{restaurant.name}</p>
+          <h1 className="text-[15px] font-bold text-[#111827]">Checkout</h1>
+          <p className="truncate text-xs text-[#6B7280]">{restaurant.name}</p>
         </div>
         <span className="inline-flex items-center gap-1 rounded-full bg-[#F7F8FA] px-2.5 py-1 text-xs font-semibold text-slate-600">
           <ShieldCheck className="h-3.5 w-3.5 text-[#059669]" />
@@ -81,19 +81,19 @@ export default function CheckoutView({
 
       <main className="flex flex-col gap-4 px-4 pt-4">
         {/* Delivery Address Card */}
-        <section className="rounded-2xl border border-slate-100 bg-white p-4 shadow-xs">
+        <section className="rounded-xl border border-slate-100 bg-white p-4 shadow-xs">
           <div className="flex items-start gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF1EE] text-[#EE4D2D]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF5F2] text-[#EE4D2D]">
               <MapPin className="h-4 w-4" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[15px] font-bold text-slate-900">
+              <p className="text-sm font-bold text-[#111827]">
                 {USER_PROFILE.addressTitle}
               </p>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-[#6B7280]">
                 {USER_PROFILE.addressDetail}
               </p>
-              <p className="mt-1.5 text-xs font-semibold text-slate-700">
+              <p className="mt-1.5 text-xs font-semibold text-[#111827]">
                 Estimasi tiba {restaurant.etaMinutes} • {restaurant.distanceKm} km
               </p>
             </div>
@@ -101,7 +101,7 @@ export default function CheckoutView({
         </section>
 
         {/* Order Items Card (Editable Qty so user can test minSpend live!) */}
-        <section className="rounded-2xl border border-slate-100 bg-white p-4 shadow-xs">
+        <section className="rounded-xl border border-slate-100 bg-white p-4 shadow-xs">
           <div className="flex items-center justify-between">
             <h2 className="text-[15px] font-bold text-slate-900">
               Pesananmu ({totalItems})
@@ -161,7 +161,7 @@ export default function CheckoutView({
 
         {/* SMART AUTO-APPLY BEST VOUCHER CARD */}
         <section
-          className={`rounded-2xl border p-4 shadow-xs transition ${
+          className={`rounded-xl border p-4 shadow-xs transition ${
             isOptimalActive
               ? 'border-[#059669]/35 bg-[#ECFDF5]/60'
               : 'border-[#EE4D2D]/25 bg-white'
@@ -239,33 +239,33 @@ export default function CheckoutView({
           </button>
         </section>
 
-        {/* FRIENDLY INLINE CONFLICT WARNING (Never silently wipe user vouchers!) */}
+        {/* FRIENDLY INLINE CONFLICT WARNING (#D97706 — DESIGN-SYSTEM.md & INTERACTION-SPEC.md) */}
         {pendingConflict && (
           <section
             role="alert"
-            className="animate-shake rounded-2xl border border-amber-300 bg-amber-50 p-4 shadow-xs"
+            className="animate-shake rounded-xl border border-[#D97706]/50 bg-[#FFFBEB] p-4 shadow-xs"
           >
             <div className="flex items-start gap-2.5">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#D97706]" />
               <div className="min-w-0 flex-1">
-                <h3 className="text-[15px] font-bold text-amber-950">
+                <h3 className="text-sm font-bold text-[#92400E]">
                   Promo Tidak Bisa Digabung
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-amber-900">
+                <p className="mt-1 text-xs leading-relaxed text-[#92400E]">
                   {pendingConflict.message}
                 </p>
 
                 {/* Transparent Comparison Box */}
-                <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-white/80 p-3 text-xs">
+                <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-white/90 p-3 text-xs">
                   <div>
-                    <p className="text-slate-500">Pilihan Sekarang</p>
+                    <p className="text-[#6B7280]">Pilihan Sekarang</p>
                     <p className="mt-0.5 text-sm font-bold text-[#059669]">
                       Hemat {formatRupiah(pendingConflict.currentSavings)}
                     </p>
                   </div>
-                  <div className="border-l border-amber-200 pl-2.5">
-                    <p className="text-slate-500">Jika Diganti</p>
-                    <p className="mt-0.5 text-sm font-bold text-slate-900">
+                  <div className="border-l border-[#D97706]/25 pl-2.5">
+                    <p className="text-[#6B7280]">Jika Diganti</p>
+                    <p className="mt-0.5 text-sm font-bold text-[#111827]">
                       Hemat {formatRupiah(pendingConflict.newSavings)}
                     </p>
                   </div>
@@ -282,7 +282,7 @@ export default function CheckoutView({
                   <button
                     type="button"
                     onClick={onCancelConflict}
-                    className="rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50 active:scale-95"
+                    className="rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-[#111827] ring-1 ring-slate-200 transition hover:bg-slate-50 active:scale-95"
                   >
                     Batal, Pertahankan
                   </button>
@@ -335,31 +335,31 @@ export default function CheckoutView({
           )}
         </section>
 
-        {/* KOIN SHOPEE CARD */}
+        {/* KOIN SHOPEE CARD (Ringkas sejajar panel voucher — INTERACTION-SPEC.md §3) */}
         <section
-          className={`rounded-2xl border p-4 shadow-xs transition ${
+          className={`rounded-xl border p-4 shadow-xs transition ${
             pendingConflict?.type === 'coins'
-              ? 'border-amber-400 bg-amber-50/40 ring-2 ring-amber-200'
+              ? 'border-[#D97706] bg-[#FFFBEB] ring-2 ring-[#D97706]/20'
               : useCoins && totals.coinDiscount > 0
-                ? 'border-[#EE4D2D] bg-[#FFF1EE]/40'
+                ? 'border-[#EE4D2D] bg-[#FFF5F2]'
                 : 'border-slate-200/80 bg-white'
           }`}
         >
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-[#D97706]">
                 <Coins className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-[15px] font-bold text-slate-900">
-                  Tukarkan Koin Shopee
-                </h3>
-                <p className="mt-0.5 text-sm font-bold text-[#059669]">
+                <p className="text-base font-bold leading-snug text-[#059669]">
                   {totals.isExclusiveActive
-                    ? 'Terkunci oleh voucher eksklusif'
+                    ? 'Terkunci voucher eksklusif'
                     : `Hemat ${formatRupiah(totals.maxUsableCoins)}`}
                 </p>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <h3 className="mt-0.5 text-sm font-semibold text-[#111827]">
+                  Tukarkan Koin Shopee
+                </h3>
+                <p className="mt-0.5 text-xs text-[#6B7280]">
                   Saldo {USER_PROFILE.shopeeCoins.toLocaleString('id-ID')} Koin •
                   Bisa digabung promo stackable
                 </p>
@@ -392,7 +392,7 @@ export default function CheckoutView({
 
         {/* INELIGIBLE VOUCHERS COLLAPSIBLE ACCORDION (SKILL.md Rule 3) */}
         {ineligibleVouchers.length > 0 && (
-          <section className="rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+          <section className="rounded-xl border border-slate-200/80 bg-white shadow-xs">
             <button
               type="button"
               onClick={() => setIneligibleOpen((prev) => !prev)}
@@ -436,27 +436,27 @@ export default function CheckoutView({
         )}
 
         {/* PAYMENT METHOD CARD */}
-        <section className="flex items-center justify-between rounded-2xl border border-slate-100 bg-white p-4 shadow-xs">
+        <section className="flex items-center justify-between rounded-xl border border-slate-100 bg-white p-4 shadow-xs">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1EE] text-[#EE4D2D]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF5F2] text-[#EE4D2D]">
               <Wallet className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-[15px] font-bold text-slate-900">
+              <p className="text-sm font-bold text-[#111827]">
                 {USER_PROFILE.paymentMethod.name}
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#6B7280]">
                 Saldo tersedia {formatRupiah(USER_PROFILE.paymentMethod.balance)}
               </p>
             </div>
           </div>
-          <span className="rounded-full bg-[#F7F8FA] px-2.5 py-1 text-xs font-semibold text-slate-600">
+          <span className="rounded-full bg-[#F7F8FA] px-2.5 py-1 text-xs font-semibold text-[#6B7280]">
             Otomatis
           </span>
         </section>
 
         {/* TRANSPARENT BEFORE-AFTER PRICE SUMMARY (PRD A4 & SKILL Rule 4) */}
-        <section className="rounded-2xl border border-slate-100 bg-white p-4 shadow-xs">
+        <section className="rounded-xl border border-slate-100 bg-white p-4 shadow-xs">
           <h2 className="text-[15px] font-bold text-slate-900">
             Rincian Pembayaran (Before–After)
           </h2>
@@ -588,41 +588,44 @@ export default function CheckoutView({
         </section>
       </main>
 
-      {/* STICKY BOTTOM CHECKOUT BAR (Thumb Zone — SKILL.md Rules 1 & 4) */}
+      {/* STICKY BOTTOM CHECKOUT BAR (Thumb Zone min-h-[48px] — DESIGN-SYSTEM.md & AC-05) */}
       <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[420px] -translate-x-1/2 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-6px_24px_rgba(15,23,42,0.08)] backdrop-blur-md">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            {/* Before price crossed out + Pill badge Hemat RpXX.XXX */}
+            {/* Before price crossed out + Badge Total Hemat RpXX.XXX */}
             <div className="flex flex-wrap items-center gap-1.5">
               {totals.totalSavings > 0 && (
                 <>
-                  <span className="text-xs font-medium text-slate-400 line-through">
+                  <span className="text-xs font-medium text-[#6B7280] line-through">
                     {formatRupiah(totals.originalTotal)}
                   </span>
                   <span
                     key={`pill-${savingsPulseKey}`}
                     className="animate-savings-pulse inline-flex items-center rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-bold text-[#059669]"
                   >
-                    <AnimatedNumber value={totals.totalSavings} prefix="Hemat " />
+                    <AnimatedNumber
+                      value={totals.totalSavings}
+                      prefix="Total Hemat "
+                    />
                   </span>
                 </>
               )}
               {totals.totalSavings === 0 && (
-                <span className="text-xs text-slate-500">Total Pembayaran</span>
+                <span className="text-xs text-[#6B7280]">Total Pembayaran</span>
               )}
             </div>
 
             {/* Large bold final price */}
             <AnimatedNumber
               value={totals.finalTotal}
-              className="mt-0.5 block text-lg font-extrabold tracking-tight text-slate-900"
+              className="mt-0.5 block text-lg font-extrabold tracking-tight text-[#111827]"
             />
           </div>
 
           <button
             type="button"
             onClick={onPlaceOrder}
-            className="shrink-0 rounded-2xl bg-[#EE4D2D] px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-[#EE4D2D]/25 transition hover:bg-[#D73E1F] active:scale-[0.97]"
+            className="min-h-[48px] shrink-0 rounded-xl bg-[#EE4D2D] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#EE4D2D]/25 transition hover:bg-[#D73E1F] active:scale-[0.97]"
           >
             Buat Pesanan
           </button>

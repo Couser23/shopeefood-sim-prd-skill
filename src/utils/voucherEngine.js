@@ -206,3 +206,128 @@ export function isBestCombinationActive(currentTotals, bestCombination) {
     currentTotals.totalSavings >= bestCombination.totals.totalSavings
   );
 }
+
+/**
+ * Validate whether selecting a voucher conflicts with currently active vouchers or Shopee Coins.
+ * Prevents silent resets by returning structured conflict details and simulated replacement totals.
+ */
+export function validateVoucherSelection({
+  voucher,
+  subtotal,
+  deliveryFee,
+  serviceFee,
+  selectedFoodVoucherId,
+  selectedShippingVoucherId,
+  useCoins,
+  availableCoins,
+}) {
+  if (!voucher || !voucher.eligible) {
+    return { hasConflict: false, action: 'ignore' };
+  }
+
+  const isFood = voucher.category === 'food';
+  const isAlreadySelected = isFood
+    ? selectedFoodVoucherId === voucher.id
+    : selectedShippingVoucherId === voucher.id;
+
+  if (isAlreadySelected) {
+    return {
+      hasConflict: false,
+      action: 'deselect',
+      nextSelection: {
+        selectedFoodVoucherId: isFood ? null : selectedFoodVoucherId,
+        selectedShippingVoucherId: !isFood ? null : selectedShippingVoucherId,
+        useCoins,
+      },
+    };
+  }
+
+  const currentTotals = calculateCheckoutTotals({
+    subtotal,
+    deliveryFee,
+    serviceFee,
+    selectedFoodVoucherId,
+    selectedShippingVoucherId,
+    useCoins,
+    availableCoins,
+  });
+
+  // Case 1: Selecting a NON-STACKABLE voucher while other promos or coins are active
+  if (!voucher.stackable) {
+    const conflictingLabels = [];
+    if (isFood && currentTotals.activeShippingVoucher) {
+      conflictingLabels.push(currentTotals.activeShippingVoucher.title);
+    }
+    if (!isFood && currentTotals.activeFoodVoucher) {
+      conflictingLabels.push(currentTotals.activeFoodVoucher.title);
+    }
+    if (useCoins && currentTotals.coinDiscount > 0) {
+      conflictingLabels.push('Koin Shopee');
+    }
+
+    if (conflictingLabels.length > 0) {
+      const nextSelection = {
+        selectedFoodVoucherId: isFood ? voucher.id : null,
+        selectedShippingVoucherId: !isFood ? voucher.id : null,
+        useCoins: false,
+      };
+      const simulatedTotals = calculateCheckoutTotals({
+        subtotal,
+        deliveryFee,
+        serviceFee,
+        ...nextSelection,
+        availableCoins,
+      });
+
+      return {
+        hasConflict: true,
+        action: 'conflict',
+        conflictingLabels,
+        currentSavings: currentTotals.totalSavings,
+        newSavings: simulatedTotals.totalSavings,
+        nextSelection,
+        reason: `"${voucher.title}" bersifat eksklusif dan tidak bisa digabung dengan ${conflictingLabels.join(' & ')}. Jika dilanjutkan, promo yang bentrok akan tergantikan.`,
+      };
+    }
+  }
+
+  // Case 2: Selecting a STACKABLE voucher while a NON-STACKABLE voucher is active in the other slot
+  const otherActiveVoucher = isFood
+    ? currentTotals.activeShippingVoucher
+    : currentTotals.activeFoodVoucher;
+
+  if (otherActiveVoucher && !otherActiveVoucher.stackable) {
+    const nextSelection = {
+      selectedFoodVoucherId: isFood ? voucher.id : null,
+      selectedShippingVoucherId: !isFood ? voucher.id : null,
+      useCoins,
+    };
+    const simulatedTotals = calculateCheckoutTotals({
+      subtotal,
+      deliveryFee,
+      serviceFee,
+      ...nextSelection,
+      availableCoins,
+    });
+
+    return {
+      hasConflict: true,
+      action: 'conflict',
+      conflictingLabels: [otherActiveVoucher.title],
+      currentSavings: currentTotals.totalSavings,
+      newSavings: simulatedTotals.totalSavings,
+      nextSelection,
+      reason: `"${voucher.title}" tidak bisa digabung dengan "${otherActiveVoucher.title}" yang sedang aktif. Melanjutkan akan menggantikan voucher eksklusif tersebut.`,
+    };
+  }
+
+  return {
+    hasConflict: false,
+    action: 'select',
+    nextSelection: {
+      selectedFoodVoucherId: isFood ? voucher.id : selectedFoodVoucherId,
+      selectedShippingVoucherId: !isFood ? voucher.id : selectedShippingVoucherId,
+      useCoins,
+    },
+  };
+}

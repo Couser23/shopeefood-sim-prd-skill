@@ -20,7 +20,7 @@ export const RESTAURANTS = [
     etaMinutes: '15–20 mnt',
     deliveryFee: 8000,
     serviceFee: 2000,
-    promoLabel: 'Diskon 50% (Maks. Rp10.000)',
+    promoLabel: 'Diskon 50% • Maks. Rp10.000',
     theme: { bg: '#FFF1EE', accent: '#EE4D2D', emoji: '🍗' },
     menu: [
       {
@@ -77,7 +77,7 @@ export const RESTAURANTS = [
     etaMinutes: '20–25 mnt',
     deliveryFee: 10000,
     serviceFee: 2000,
-    promoLabel: 'Diskon 35% (Maks. Rp14.000)',
+    promoLabel: 'Diskon 35% • Maks. Rp14.000',
     theme: { bg: '#FEF3C7', accent: '#D97706', emoji: '🍜' },
     menu: [
       {
@@ -134,7 +134,7 @@ export const RESTAURANTS = [
     etaMinutes: '18–25 mnt',
     deliveryFee: 7000,
     serviceFee: 2000,
-    promoLabel: 'Diskon 50% (Maks. Rp10.000)',
+    promoLabel: 'Diskon 50% • Maks. Rp10.000',
     theme: { bg: '#ECFDF5', accent: '#059669', emoji: '🐟' },
     menu: [
       {
@@ -190,7 +190,7 @@ export const RESTAURANTS = [
     etaMinutes: '12–18 mnt',
     deliveryFee: 6000,
     serviceFee: 2000,
-    promoLabel: 'Gratis Ongkir (Maks. Rp8.000)',
+    promoLabel: 'Gratis Ongkir • Maks. Rp8.000',
     theme: { bg: '#F5F3FF', accent: '#7C3AED', emoji: '☕' },
     menu: [
       {
@@ -239,7 +239,7 @@ export const RESTAURANTS = [
     etaMinutes: '22–30 mnt',
     deliveryFee: 11000,
     serviceFee: 2000,
-    promoLabel: 'Diskon 40% (Maks. Rp22.000)',
+    promoLabel: 'Diskon 40% • Maks. Rp22.000',
     theme: { bg: '#FFF7ED', accent: '#EA580C', emoji: '🍛' },
     menu: [
       {

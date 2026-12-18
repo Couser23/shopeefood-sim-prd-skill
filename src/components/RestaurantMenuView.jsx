@@ -63,7 +63,7 @@ export default function RestaurantMenuView({
 
       <main className="flex flex-col gap-4 px-4 pt-4">
         {/* Restaurant Summary Card */}
-        <section className="rounded-2xl border border-slate-100 bg-white p-4 shadow-xs">
+        <section className="rounded-xl border border-slate-100 bg-white p-4 shadow-xs">
           <div className="flex items-center gap-3.5">
             <div
               className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl"
@@ -83,7 +83,7 @@ export default function RestaurantMenuView({
                   {restaurant.etaMinutes}
                 </span>
               </div>
-              <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#FFF1EE] px-2.5 py-1 text-xs font-bold text-[#EE4D2D]">
+              <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#FFF5F2] px-2.5 py-1 text-xs font-bold text-[#EE4D2D]">
                 <Tag className="h-3.5 w-3.5" />
                 {restaurant.promoLabel}
               </div>
@@ -142,7 +142,7 @@ export default function RestaurantMenuView({
             return (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-xs"
+                className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-white p-4 shadow-xs"
               >
                 <div className="flex min-w-0 flex-1 items-start gap-3">
                   <div
@@ -180,13 +180,13 @@ export default function RestaurantMenuView({
                     <button
                       type="button"
                       onClick={() => onAddItem(restaurant.id, item)}
-                      className="flex items-center gap-1 rounded-xl border border-[#EE4D2D] bg-[#FFF1EE] px-3 py-2 text-xs font-bold text-[#EE4D2D] transition hover:bg-[#EE4D2D] hover:text-white active:scale-95"
+                      className="flex items-center gap-1 rounded-xl border border-[#EE4D2D] bg-[#FFF5F2] px-3 py-2 text-xs font-bold text-[#EE4D2D] transition hover:bg-[#EE4D2D] hover:text-white active:scale-95"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       Tambah
                     </button>
                   ) : (
-                    <div className="flex items-center gap-2 rounded-xl bg-[#FFF1EE] p-1">
+                    <div className="flex items-center gap-2 rounded-xl bg-[#FFF5F2] p-1">
                       <button
                         type="button"
                         onClick={() => onUpdateQty(item.id, -1)}
@@ -221,7 +221,7 @@ export default function RestaurantMenuView({
           <button
             type="button"
             onClick={onGoToCheckout}
-            className="flex w-full items-center justify-between rounded-2xl bg-[#EE4D2D] px-4 py-3.5 text-white shadow-md shadow-[#EE4D2D]/25 transition hover:bg-[#D73E1F] active:scale-[0.99]"
+            className="flex min-h-[48px] w-full items-center justify-between rounded-xl bg-[#EE4D2D] px-4 py-3 text-white shadow-md shadow-[#EE4D2D]/25 transition hover:bg-[#D73E1F] active:scale-[0.99]"
           >
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20">

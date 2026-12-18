@@ -280,7 +280,7 @@ export default function ExploreView({
                   key={resto.id}
                   type="button"
                   onClick={() => onSelectRestaurant(resto.id)}
-                  className="group w-full rounded-2xl border border-slate-100 bg-white p-4 text-left shadow-xs transition hover:border-[#EE4D2D]/30 hover:shadow-sm active:scale-[0.99]"
+                  className="group w-full rounded-xl border border-slate-100 bg-white p-4 text-left shadow-xs transition hover:border-[#EE4D2D]/30 hover:shadow-sm active:scale-[0.99]"
                 >
                   <div className="flex items-start gap-3.5">
                     {/* Appetizing Food Avatar */}
@@ -320,7 +320,7 @@ export default function ExploreView({
 
                       {/* Level 2: Transparent Promo Label & Starting Price */}
                       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1 rounded-lg bg-[#FFF1EE] px-2.5 py-1 text-xs font-bold text-[#EE4D2D]">
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-[#FFF5F2] px-2.5 py-1 text-xs font-bold text-[#EE4D2D]">
                           <Tag className="h-3 w-3" />
                           {resto.promoLabel}
                         </span>

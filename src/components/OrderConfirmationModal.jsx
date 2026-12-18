@@ -128,14 +128,14 @@ export default function OrderConfirmationModal({
           </div>
         </div>
 
-        {/* Reset Simulation Button */}
+        {/* Reset Simulation Button (AC-05 & INTERACTION-SPEC.md §4) */}
         <button
           type="button"
           onClick={onResetSimulation}
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#EE4D2D] px-4 py-3.5 text-sm font-bold text-white shadow-md shadow-[#EE4D2D]/25 transition hover:bg-[#D73E1F] active:scale-[0.98]"
+          className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#EE4D2D] px-4 py-3 text-sm font-bold text-white shadow-md shadow-[#EE4D2D]/25 transition hover:bg-[#D73E1F] active:scale-[0.98]"
         >
           <RotateCcw className="h-4 w-4" />
-          Pesan Lagi / Reset Simulasi
+          Reset / Pesan Lagi
         </button>
       </div>
     </div>

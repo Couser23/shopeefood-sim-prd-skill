@@ -6,6 +6,7 @@ import {
   calculateCheckoutTotals,
   findBestVoucherCombination,
   isBestCombinationActive,
+  validateVoucherSelection,
 } from './utils/voucherEngine';
 import { formatRupiah } from './utils/format';
 import ExploreView from './components/ExploreView';
@@ -43,7 +44,7 @@ export default function App() {
     setToast({ message, type, id: Date.now() });
     toastTimerRef.current = setTimeout(() => {
       setToast(null);
-    }, 3200);
+    }, 2600);
   };
 
   const triggerSavingsPulse = () => {
@@ -248,99 +249,49 @@ export default function App() {
     );
   };
 
-  // Manual Voucher Selection with Friendly Inline Conflict Detection
+  // Manual Voucher Selection with Friendly Inline Conflict Detection (via voucherEngine)
   const handleRequestSelectVoucher = (voucher) => {
-    if (!voucher.eligible) return;
+    const validation = validateVoucherSelection({
+      voucher,
+      subtotal,
+      deliveryFee,
+      serviceFee,
+      selectedFoodVoucherId,
+      selectedShippingVoucherId,
+      useCoins,
+      availableCoins: USER_PROFILE.shopeeCoins,
+    });
 
-    const isFood = voucher.category === 'food';
-    const isAlreadySelected = isFood
-      ? selectedFoodVoucherId === voucher.id
-      : selectedShippingVoucherId === voucher.id;
+    if (validation.action === 'ignore') return;
 
-    // Deselecting an already active voucher never causes conflict
-    if (isAlreadySelected) {
-      if (isFood) setSelectedFoodVoucherId(null);
-      else setSelectedShippingVoucherId(null);
+    if (validation.action === 'deselect') {
+      setSelectedFoodVoucherId(validation.nextSelection.selectedFoodVoucherId);
+      setSelectedShippingVoucherId(
+        validation.nextSelection.selectedShippingVoucherId
+      );
       setPendingConflict(null);
       showToast(`${voucher.title} dilepas`, 'info');
       return;
     }
 
-    // Check Conflict Case 1: Selecting a NON-STACKABLE voucher while other promos/coins are active
-    if (!voucher.stackable) {
-      const conflictingLabels = [];
-      if (isFood && selectedShippingVoucherId) {
-        const sv = VOUCHERS.find((v) => v.id === selectedShippingVoucherId);
-        if (sv) conflictingLabels.push(sv.title);
-      }
-      if (!isFood && selectedFoodVoucherId) {
-        const fv = VOUCHERS.find((v) => v.id === selectedFoodVoucherId);
-        if (fv) conflictingLabels.push(fv.title);
-      }
-      if (useCoins && totals.coinDiscount > 0) {
-        conflictingLabels.push('Koin Shopee');
-      }
-
-      if (conflictingLabels.length > 0) {
-        const simulatedNew = calculateCheckoutTotals({
-          subtotal,
-          deliveryFee,
-          serviceFee,
-          selectedFoodVoucherId: isFood ? voucher.id : null,
-          selectedShippingVoucherId: !isFood ? voucher.id : null,
-          useCoins: false,
-          availableCoins: USER_PROFILE.shopeeCoins,
-        });
-
-        setPendingConflict({
-          type: 'voucher',
-          targetVoucherId: voucher.id,
-          message: `"${voucher.title}" bersifat eksklusif dan tidak bisa digabung dengan ${conflictingLabels.join(' & ')}. Jika dilanjutkan, promo yang bentrok akan dilepas.`,
-          currentSavings: totals.totalSavings,
-          newSavings: simulatedNew.totalSavings,
-          applyResolution: () => {
-            setSelectedFoodVoucherId(isFood ? voucher.id : null);
-            setSelectedShippingVoucherId(!isFood ? voucher.id : null);
-            setUseCoins(false);
-            triggerSavingsPulse();
-            showToast(
-              `Berhasil beralih ke ${voucher.title} (Hemat ${formatRupiah(simulatedNew.totalSavings)})`,
-              'info'
-            );
-          },
-        });
-        return;
-      }
-    }
-
-    // Check Conflict Case 2: Selecting a STACKABLE voucher while a NON-STACKABLE voucher is active in the other slot
-    const otherActiveVoucher = isFood
-      ? totals.activeShippingVoucher
-      : totals.activeFoodVoucher;
-
-    if (otherActiveVoucher && !otherActiveVoucher.stackable) {
-      const simulatedNew = calculateCheckoutTotals({
-        subtotal,
-        deliveryFee,
-        serviceFee,
-        selectedFoodVoucherId: isFood ? voucher.id : null,
-        selectedShippingVoucherId: !isFood ? voucher.id : null,
-        useCoins,
-        availableCoins: USER_PROFILE.shopeeCoins,
-      });
-
+    if (validation.hasConflict) {
       setPendingConflict({
         type: 'voucher',
         targetVoucherId: voucher.id,
-        message: `"${voucher.title}" tidak bisa digabung dengan "${otherActiveVoucher.title}" yang sedang aktif. Ingin melepas voucher eksklusif tersebut?`,
-        currentSavings: totals.totalSavings,
-        newSavings: simulatedNew.totalSavings,
+        message: validation.reason,
+        currentSavings: validation.currentSavings,
+        newSavings: validation.newSavings,
         applyResolution: () => {
-          setSelectedFoodVoucherId(isFood ? voucher.id : null);
-          setSelectedShippingVoucherId(!isFood ? voucher.id : null);
+          setSelectedFoodVoucherId(
+            validation.nextSelection.selectedFoodVoucherId
+          );
+          setSelectedShippingVoucherId(
+            validation.nextSelection.selectedShippingVoucherId
+          );
+          setUseCoins(validation.nextSelection.useCoins);
           triggerSavingsPulse();
           showToast(
-            `Berhasil mengganti ke ${voucher.title}`,
+            `Berhasil beralih ke ${voucher.title} (Hemat ${formatRupiah(validation.newSavings)})`,
             'info'
           );
         },
@@ -348,9 +299,11 @@ export default function App() {
       return;
     }
 
-    // No conflict — apply directly!
-    if (isFood) setSelectedFoodVoucherId(voucher.id);
-    else setSelectedShippingVoucherId(voucher.id);
+    // Valid non-conflicting selection — preserves other slot & coins without silent reset
+    setSelectedFoodVoucherId(validation.nextSelection.selectedFoodVoucherId);
+    setSelectedShippingVoucherId(
+      validation.nextSelection.selectedShippingVoucherId
+    );
     setPendingConflict(null);
     triggerSavingsPulse();
     showToast(
@@ -467,7 +420,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setView('checkout')}
-                  className="flex w-full items-center justify-between rounded-2xl bg-[#EE4D2D] px-4 py-3.5 text-white shadow-md shadow-[#EE4D2D]/25 transition hover:bg-[#D73E1F] active:scale-[0.99]"
+                  className="flex min-h-[48px] w-full items-center justify-between rounded-xl bg-[#EE4D2D] px-4 py-3 text-white shadow-md shadow-[#EE4D2D]/25 transition hover:bg-[#D73E1F] active:scale-[0.99]"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/20">
