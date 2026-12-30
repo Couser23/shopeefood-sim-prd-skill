@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Enable class-based Dark Mode for Tailwind CSS v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --color-brand: #EE4D2D;
@@ -22,8 +25,14 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  html.dark {
+    color-scheme: dark;
+    color: #F9FAFB;
+  }
+
   body {
     margin: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 }
 

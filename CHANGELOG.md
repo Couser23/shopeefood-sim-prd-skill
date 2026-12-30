@@ -2,6 +2,23 @@
 
 Semua perubahan signifikan pada proyek `repo2` dicatat dalam dokumen ini dan diverifikasi terhadap `ACCEPTANCE-CRITERIA.md`, `DESIGN-SYSTEM.md`, `INTERACTION-SPEC.md`, `UX-SPEC.md`, `SKILL.md`, dan `PRD.md`.
 
+## [v1.1.0] - 2026-12-30 (UX Iteration — Usability Testing Worksheet 13)
+
+### Added
+
+- **Pemilih Metode Pembayaran (`CheckoutView.jsx`, `mockData.js`, `OrderConfirmationModal.jsx`):** Pengguna kini dapat memilih metode pembayaran interaktif (**ShopeePay**, **Tunai / COD**, atau **Transfer Bank**) di halaman *checkout* dan pilihan tersebut ditampilkan secara jelas pada modal konfirmasi pesanan.
+- **Thumbnail Foto Makanan (`FoodThumbnail.jsx`, `mockData.js`, `ExploreView.jsx`, `RestaurantMenuView.jsx`, `CheckoutView.jsx`):** Menambahkan URL foto makanan ringan (Unsplash) pada seluruh restoran dan item menu lengkap dengan *fallback* ilustrasi SVG agar tetap tampil rapi saat *offline*.
+- **Toggle Dark Mode (`App.jsx`, `index.css`, dan seluruh header halaman):** Menambahkan tombol *Dark Mode* (ikon Bulan/Matahari) di header aplikasi dengan penyimpanan preferensi `localStorage` dan dukungan kelas `.dark` Tailwind CSS v4 agar nyaman digunakan di layar Laptop/PC maupun malam hari tanpa mengubah token warna `DESIGN-SYSTEM.md`.
+
+### Changed
+
+- **Perbaikan Gesekan Konflik Voucher Non-Stackable (`VoucherCard.jsx`, `CheckoutView.jsx`):** Menambahkan tombol aksi cepat **"Ganti ke Voucher Ini"** langsung pada peringatan *inline* (baik di dalam kartu voucher yang diklik maupun di banner peringatan atas) sehingga pengguna dapat langsung beralih dalam 1 klik dengan perbandingan nominal hemat yang transparan.
+
+### Verified
+
+- Logika kalkulasi *capping*, minimal belanja, *optimizer*, dan validasi *stacking* di `src/utils/voucherEngine.js` tetap utuh dan seluruh pengujian `AC-01`–`AC-05` lulus.
+- `npm run build` selesai bersih tanpa error.
+
 ## [v1.0.0] - 2026-12-19
 
 ### Added

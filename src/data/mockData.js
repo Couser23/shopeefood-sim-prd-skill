@@ -4,10 +4,32 @@ export const USER_PROFILE = {
   addressDetail: 'Jl. Raya Tlogomas No. 48, Lowokwaru, Malang',
   shopeeCoins: 2500,
   paymentMethod: {
+    id: 'shopeepay',
     name: 'ShopeePay',
     balance: 125000,
   },
 };
+
+export const PAYMENT_METHODS = [
+  {
+    id: 'shopeepay',
+    name: 'ShopeePay',
+    subtitle: 'Saldo tersedia Rp125.000',
+    badge: 'Instan',
+  },
+  {
+    id: 'cod',
+    name: 'Tunai / COD',
+    subtitle: 'Bayar langsung ke kurir saat pesanan tiba',
+    badge: 'Bayar di Tempat',
+  },
+  {
+    id: 'bank',
+    name: 'Transfer Bank',
+    subtitle: 'Virtual Account BCA / Mandiri / BRI',
+    badge: 'Otomatis',
+  },
+];
 
 export const RESTAURANTS = [
   {
@@ -21,7 +43,9 @@ export const RESTAURANTS = [
     deliveryFee: 8000,
     serviceFee: 2000,
     promoLabel: 'Diskon 50% • Maks. Rp10.000',
-    theme: { bg: '#FFF1EE', accent: '#EE4D2D', emoji: '🍗' },
+    image:
+      'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=320&q=75',
+    theme: { bg: '#FFF5F2', accent: '#EE4D2D', emoji: '🍗' },
     menu: [
       {
         id: 'geprek-1',
@@ -31,6 +55,8 @@ export const RESTAURANTS = [
         popular: true,
         tag: 'Favorit Anak Kos',
         emoji: '🍗',
+        image:
+          'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'geprek-2',
@@ -40,6 +66,8 @@ export const RESTAURANTS = [
         popular: true,
         tag: 'Terlaris',
         emoji: '🧀',
+        image:
+          'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'geprek-3',
@@ -48,6 +76,8 @@ export const RESTAURANTS = [
         price: 22000,
         popular: false,
         emoji: '🌶️',
+        image:
+          'https://images.unsplash.com/photo-1606728035253-49e8a23146de?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'geprek-4',
@@ -56,6 +86,8 @@ export const RESTAURANTS = [
         price: 7000,
         popular: false,
         emoji: '🍘',
+        image:
+          'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'geprek-5',
@@ -64,6 +96,8 @@ export const RESTAURANTS = [
         price: 5000,
         popular: false,
         emoji: '🧋',
+        image:
+          'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=240&q=75',
       },
     ],
   },
@@ -78,6 +112,8 @@ export const RESTAURANTS = [
     deliveryFee: 10000,
     serviceFee: 2000,
     promoLabel: 'Diskon 35% • Maks. Rp14.000',
+    image:
+      'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=320&q=75',
     theme: { bg: '#FEF3C7', accent: '#D97706', emoji: '🍜' },
     menu: [
       {
@@ -88,6 +124,8 @@ export const RESTAURANTS = [
         popular: true,
         tag: 'Terlaris',
         emoji: '🍜',
+        image:
+          'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'mie-2',
@@ -96,6 +134,8 @@ export const RESTAURANTS = [
         price: 13000,
         popular: false,
         emoji: '🥢',
+        image:
+          'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'mie-3',
@@ -105,6 +145,8 @@ export const RESTAURANTS = [
         popular: true,
         tag: 'Wajib Coba',
         emoji: '🥟',
+        image:
+          'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'mie-4',
@@ -113,6 +155,8 @@ export const RESTAURANTS = [
         price: 10000,
         popular: false,
         emoji: '🍥',
+        image:
+          'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'mie-5',
@@ -121,6 +165,8 @@ export const RESTAURANTS = [
         price: 8000,
         popular: false,
         emoji: '🍋',
+        image:
+          'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=240&q=75',
       },
     ],
   },
@@ -135,6 +181,8 @@ export const RESTAURANTS = [
     deliveryFee: 7000,
     serviceFee: 2000,
     promoLabel: 'Diskon 50% • Maks. Rp10.000',
+    image:
+      'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=320&q=75',
     theme: { bg: '#ECFDF5', accent: '#059669', emoji: '🐟' },
     menu: [
       {
@@ -145,6 +193,8 @@ export const RESTAURANTS = [
         popular: true,
         tag: 'Hemat Kenyang',
         emoji: '🐟',
+        image:
+          'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'lalapan-2',
@@ -153,6 +203,8 @@ export const RESTAURANTS = [
         price: 26000,
         popular: true,
         emoji: '🍗',
+        image:
+          'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'lalapan-3',
@@ -161,6 +213,8 @@ export const RESTAURANTS = [
         price: 32000,
         popular: false,
         emoji: '🦆',
+        image:
+          'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'lalapan-4',
@@ -169,6 +223,8 @@ export const RESTAURANTS = [
         price: 6000,
         popular: false,
         emoji: '🍆',
+        image:
+          'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'lalapan-5',
@@ -177,6 +233,8 @@ export const RESTAURANTS = [
         price: 6000,
         popular: false,
         emoji: '🍊',
+        image:
+          'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=240&q=75',
       },
     ],
   },
@@ -191,6 +249,8 @@ export const RESTAURANTS = [
     deliveryFee: 6000,
     serviceFee: 2000,
     promoLabel: 'Gratis Ongkir • Maks. Rp8.000',
+    image:
+      'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=320&q=75',
     theme: { bg: '#F5F3FF', accent: '#7C3AED', emoji: '☕' },
     menu: [
       {
@@ -201,6 +261,8 @@ export const RESTAURANTS = [
         popular: true,
         tag: 'Best Seller',
         emoji: '☕',
+        image:
+          'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'kopi-2',
@@ -210,6 +272,8 @@ export const RESTAURANTS = [
         popular: true,
         tag: 'Hemat Paket',
         emoji: '🥪',
+        image:
+          'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'kopi-3',
@@ -218,6 +282,8 @@ export const RESTAURANTS = [
         price: 23000,
         popular: false,
         emoji: '🍵',
+        image:
+          'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'kopi-4',
@@ -226,6 +292,8 @@ export const RESTAURANTS = [
         price: 15000,
         popular: false,
         emoji: '🍞',
+        image:
+          'https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=240&q=75',
       },
     ],
   },
@@ -240,6 +308,8 @@ export const RESTAURANTS = [
     deliveryFee: 11000,
     serviceFee: 2000,
     promoLabel: 'Diskon 40% • Maks. Rp22.000',
+    image:
+      'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=320&q=75',
     theme: { bg: '#FFF7ED', accent: '#EA580C', emoji: '🍛' },
     menu: [
       {
@@ -250,6 +320,8 @@ export const RESTAURANTS = [
         popular: true,
         tag: 'Favorit Malam',
         emoji: '🍛',
+        image:
+          'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'nasgor-2',
@@ -259,6 +331,8 @@ export const RESTAURANTS = [
         popular: true,
         tag: 'Porsi Jumbo',
         emoji: '🍝',
+        image:
+          'https://images.unsplash.com/photo-1617093727343-374698b1b08d?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'nasgor-3',
@@ -267,6 +341,8 @@ export const RESTAURANTS = [
         price: 21000,
         popular: false,
         emoji: '🍲',
+        image:
+          'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=240&q=75',
       },
       {
         id: 'nasgor-4',
@@ -275,6 +351,8 @@ export const RESTAURANTS = [
         price: 27000,
         popular: false,
         emoji: '🍳',
+        image:
+          'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=240&q=75',
       },
     ],
   },

@@ -1,6 +1,11 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ShoppingBag } from 'lucide-react';
-import { RESTAURANTS, USER_PROFILE, VOUCHERS } from './data/mockData';
+import {
+  PAYMENT_METHODS,
+  RESTAURANTS,
+  USER_PROFILE,
+  VOUCHERS,
+} from './data/mockData';
 import {
   evaluateVoucher,
   calculateCheckoutTotals,
@@ -20,15 +25,36 @@ export default function App() {
   const [view, setView] = useState('explore');
   const [activeRestaurantId, setActiveRestaurantId] = useState(null);
 
+  // Dark Mode state (persisted in localStorage)
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    try {
+      return localStorage.getItem('shopeefood-dark-mode') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDarkMode);
+    try {
+      localStorage.setItem('shopeefood-dark-mode', String(isDarkMode));
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, [isDarkMode]);
+
   // Cart state
   const [cartRestaurantId, setCartRestaurantId] = useState(null);
   const [cartItems, setCartItems] = useState([]);
   const [pendingSwitchItem, setPendingSwitchItem] = useState(null);
 
-  // Voucher & Coins selection state
+  // Voucher, Coins & Payment Method selection state
   const [selectedFoodVoucherId, setSelectedFoodVoucherId] = useState(null);
   const [selectedShippingVoucherId, setSelectedShippingVoucherId] = useState(null);
   const [useCoins, setUseCoins] = useState(false);
+  const [selectedPaymentMethodId, setSelectedPaymentMethodId] = useState(
+    PAYMENT_METHODS[0].id
+  );
 
   // Inline friendly conflict warning state (never silently reset vouchers!)
   const [pendingConflict, setPendingConflict] = useState(null);
@@ -51,6 +77,14 @@ export default function App() {
     setSavingsPulseKey((prev) => prev + 1);
   };
 
+  const handleToggleDarkMode = () => {
+    setIsDarkMode((prev) => {
+      const next = !prev;
+      showToast(next ? 'Mode gelap aktif' : 'Mode terang aktif', 'info');
+      return next;
+    });
+  };
+
   const cartRestaurant = useMemo(
     () => RESTAURANTS.find((r) => r.id === cartRestaurantId) || null,
     [cartRestaurantId]
@@ -59,6 +93,13 @@ export default function App() {
   const activeRestaurant = useMemo(
     () => RESTAURANTS.find((r) => r.id === activeRestaurantId) || null,
     [activeRestaurantId]
+  );
+
+  const selectedPaymentMethod = useMemo(
+    () =>
+      PAYMENT_METHODS.find((m) => m.id === selectedPaymentMethodId) ||
+      PAYMENT_METHODS[0],
+    [selectedPaymentMethodId]
   );
 
   const subtotal = useMemo(
@@ -213,9 +254,9 @@ export default function App() {
 
   // Quick Demo preset (Dimas Pratama scenario: Rp43.000 at Ayam Geprek Mas Bimo)
   const handleQuickSimulate = () => {
-    const resto = RESTAURANTS[0]; // Ayam Geprek Mas Bimo
-    const item1 = resto.menu[0]; // Paket Geprek Sambal Bawang Rp18.000
-    const item2 = resto.menu[1]; // Paket Geprek Keju Mozzarella Rp25.000
+    const resto = RESTAURANTS[0];
+    const item1 = resto.menu[0];
+    const item2 = resto.menu[1];
     setActiveRestaurantId(resto.id);
     setCartRestaurantId(resto.id);
     setCartItems([
@@ -299,7 +340,6 @@ export default function App() {
       return;
     }
 
-    // Valid non-conflicting selection — preserves other slot & coins without silent reset
     setSelectedFoodVoucherId(validation.nextSelection.selectedFoodVoucherId);
     setSelectedShippingVoucherId(
       validation.nextSelection.selectedShippingVoucherId
@@ -363,6 +403,14 @@ export default function App() {
     );
   };
 
+  const handleSelectPaymentMethod = (methodId) => {
+    setSelectedPaymentMethodId(methodId);
+    const chosen = PAYMENT_METHODS.find((m) => m.id === methodId);
+    if (chosen) {
+      showToast(`Metode pembayaran: ${chosen.name}`, 'info');
+    }
+  };
+
   const handleResolveConflict = () => {
     if (pendingConflict?.applyResolution) {
       pendingConflict.applyResolution();
@@ -378,6 +426,7 @@ export default function App() {
       restaurant: cartRestaurant,
       items: cartItems,
       totals,
+      paymentMethod: selectedPaymentMethod,
     });
   };
 
@@ -389,6 +438,7 @@ export default function App() {
     setSelectedFoodVoucherId(null);
     setSelectedShippingVoucherId(null);
     setUseCoins(false);
+    setSelectedPaymentMethodId(PAYMENT_METHODS[0].id);
     setPendingConflict(null);
     setPendingSwitchItem(null);
     setView('explore');
@@ -396,9 +446,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-slate-200/75 sm:py-0">
-      {/* Strict Mobile-First Container (SKILL.md Rule 1) */}
-      <div className="relative mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-[#F7F8FA] shadow-xl">
+    <div className="min-h-screen w-full bg-slate-200/75 transition-colors dark:bg-slate-950 sm:py-0">
+      {/* Strict Mobile-First Container (SKILL.md Rule 1 & DESIGN-SYSTEM.md) */}
+      <div className="relative mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-[#F7F8FA] shadow-xl transition-colors dark:bg-[#111827]">
         <Toast toast={toast} />
 
         {view === 'explore' && (
@@ -406,6 +456,8 @@ export default function App() {
             <ExploreView
               restaurants={RESTAURANTS}
               cartCount={totalCartItems}
+              isDarkMode={isDarkMode}
+              onToggleDarkMode={handleToggleDarkMode}
               onSelectRestaurant={(id) => {
                 setActiveRestaurantId(id);
                 setPendingSwitchItem(null);
@@ -416,7 +468,7 @@ export default function App() {
 
             {/* Floating Sticky Bottom Cart Bar on Explore if cart has items */}
             {totalCartItems > 0 && cartRestaurant && (
-              <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[420px] -translate-x-1/2 border-t border-slate-200/80 bg-white/95 p-4 backdrop-blur-md">
+              <div className="fixed bottom-0 left-1/2 z-30 w-full max-w-[420px] -translate-x-1/2 border-t border-slate-200/80 bg-white/95 p-4 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
                 <button
                   type="button"
                   onClick={() => setView('checkout')}
@@ -449,6 +501,8 @@ export default function App() {
             restaurant={activeRestaurant}
             cartRestaurantId={cartRestaurantId}
             cartItems={cartItems}
+            isDarkMode={isDarkMode}
+            onToggleDarkMode={handleToggleDarkMode}
             onBack={() => {
               setPendingSwitchItem(null);
               setView('explore');
@@ -470,11 +524,14 @@ export default function App() {
             selectedFoodVoucherId={selectedFoodVoucherId}
             selectedShippingVoucherId={selectedShippingVoucherId}
             useCoins={useCoins}
+            selectedPaymentMethodId={selectedPaymentMethodId}
             totals={totals}
             bestCombination={bestCombination}
             isOptimalActive={isOptimalActive}
             pendingConflict={pendingConflict}
             savingsPulseKey={savingsPulseKey}
+            isDarkMode={isDarkMode}
+            onToggleDarkMode={handleToggleDarkMode}
             onBack={() => {
               setActiveRestaurantId(cartRestaurant.id);
               setView('restaurant');
@@ -487,6 +544,7 @@ export default function App() {
             onApplyBestCombination={handleApplyBestCombination}
             onRequestSelectVoucher={handleRequestSelectVoucher}
             onRequestToggleCoins={handleRequestToggleCoins}
+            onSelectPaymentMethod={handleSelectPaymentMethod}
             onResolveConflict={handleResolveConflict}
             onCancelConflict={() => setPendingConflict(null)}
             onPlaceOrder={handlePlaceOrder}

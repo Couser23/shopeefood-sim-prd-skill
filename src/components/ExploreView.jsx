@@ -9,15 +9,20 @@ import {
   ChevronRight,
   Sparkles,
   X,
+  Moon,
+  Sun,
 } from 'lucide-react';
 import { BUDGET_PRESETS, USER_PROFILE } from '../data/mockData';
 import { formatRupiah } from '../utils/format';
+import FoodThumbnail from './FoodThumbnail';
 
 export default function ExploreView({
   restaurants,
   onSelectRestaurant,
   onQuickSimulate,
   cartCount,
+  isDarkMode,
+  onToggleDarkMode,
 }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPreset, setSelectedPreset] = useState('all');
@@ -78,7 +83,7 @@ export default function ExploreView({
               <MapPin className="h-4 w-4 text-white" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-medium text-white/80">
+              <p className="text-[11px] font-medium text-white/85">
                 Antar ke • {USER_PROFILE.name}
               </p>
               <p className="truncate text-sm font-bold leading-tight">
@@ -87,17 +92,32 @@ export default function ExploreView({
             </div>
           </div>
 
-          {cartCount === 0 && (
+          <div className="flex shrink-0 items-center gap-1.5">
+            {cartCount === 0 && (
+              <button
+                type="button"
+                onClick={onQuickSimulate}
+                className="flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/30 active:scale-95"
+                title="Langsung coba skenario checkout Dimas"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Demo
+              </button>
+            )}
             <button
               type="button"
-              onClick={onQuickSimulate}
-              className="flex shrink-0 items-center gap-1 rounded-full bg-white/20 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/30 active:scale-95"
-              title="Langsung coba skenario checkout Dimas"
+              onClick={onToggleDarkMode}
+              aria-label={isDarkMode ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+              title={isDarkMode ? 'Mode Terang' : 'Mode Gelap'}
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white transition hover:bg-white/30 active:scale-95"
             >
-              <Sparkles className="h-3.5 w-3.5" />
-              Demo Cepat
+              {isDarkMode ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
             </button>
-          )}
+          </div>
         </div>
 
         {/* Search bar */}
@@ -109,14 +129,14 @@ export default function ExploreView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari ayam geprek, mie, kopi..."
-              className="w-full rounded-xl bg-white py-2.5 pr-8 pl-9 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-white/60"
+              className="w-full rounded-xl bg-white py-2.5 pr-8 pl-9 text-sm text-[#111827] placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-white/60 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Hapus pencarian"
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -127,8 +147,8 @@ export default function ExploreView({
             onClick={() => setShowCustomBudget((prev) => !prev)}
             className={`flex h-10 shrink-0 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold transition active:scale-95 ${
               showCustomBudget || selectedPreset === 'custom'
-                ? 'bg-slate-900 text-white'
-                : 'bg-white text-slate-700'
+                ? 'bg-[#111827] text-white dark:bg-white dark:text-[#111827]'
+                : 'bg-white text-slate-700 dark:bg-slate-900 dark:text-slate-200'
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -138,7 +158,7 @@ export default function ExploreView({
       </header>
 
       {/* Budget Filter Strip */}
-      <section className="border-b border-slate-200/70 bg-white px-4 py-3">
+      <section className="border-b border-slate-200/70 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
         <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
           {BUDGET_PRESETS.map((preset) => {
             const active = selectedPreset === preset.id;
@@ -150,7 +170,7 @@ export default function ExploreView({
                 className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
                   active
                     ? 'bg-[#EE4D2D] text-white shadow-xs'
-                    : 'bg-[#F7F8FA] text-slate-600 hover:bg-slate-200/70'
+                    : 'bg-[#F7F8FA] text-[#6B7280] hover:bg-slate-200/70 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
                 }`}
               >
                 {preset.label}
@@ -161,9 +181,9 @@ export default function ExploreView({
 
         {/* Custom Min-Max Budget Panel */}
         {showCustomBudget && (
-          <div className="mt-3 rounded-xl border border-slate-200 bg-[#F7F8FA] p-3">
+          <div className="mt-3 rounded-xl border border-slate-200 bg-[#F7F8FA] p-3 dark:border-slate-700 dark:bg-slate-800/80">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-800">
+              <span className="text-xs font-bold text-[#111827] dark:text-slate-100">
                 Filter Rentang Harga Menu
               </span>
               {isBudgetActive && (
@@ -179,34 +199,38 @@ export default function ExploreView({
 
             <div className="mt-2.5 grid grid-cols-2 gap-2.5">
               <div>
-                <label className="text-[11px] font-medium text-slate-500">
+                <label className="text-[11px] font-medium text-[#6B7280] dark:text-slate-400">
                   Harga Minimal
                 </label>
-                <div className="mt-1 flex items-center rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 focus-within:border-[#EE4D2D]">
-                  <span className="text-xs font-semibold text-slate-400">Rp</span>
+                <div className="mt-1 flex items-center rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 focus-within:border-[#EE4D2D] dark:border-slate-700 dark:bg-slate-900">
+                  <span className="text-xs font-semibold text-[#6B7280] dark:text-slate-400">
+                    Rp
+                  </span>
                   <input
                     type="text"
                     inputMode="numeric"
                     value={minBudget === 0 ? '' : minBudget}
                     placeholder="0"
                     onChange={(e) => handleCustomChange('min', e.target.value)}
-                    className="ml-1 w-full text-xs font-semibold text-slate-800 focus:outline-none"
+                    className="ml-1 w-full bg-transparent text-xs font-semibold text-[#111827] focus:outline-none dark:text-slate-100"
                   />
                 </div>
               </div>
               <div>
-                <label className="text-[11px] font-medium text-slate-500">
+                <label className="text-[11px] font-medium text-[#6B7280] dark:text-slate-400">
                   Harga Maksimal
                 </label>
-                <div className="mt-1 flex items-center rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 focus-within:border-[#EE4D2D]">
-                  <span className="text-xs font-semibold text-slate-400">Rp</span>
+                <div className="mt-1 flex items-center rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 focus-within:border-[#EE4D2D] dark:border-slate-700 dark:bg-slate-900">
+                  <span className="text-xs font-semibold text-[#6B7280] dark:text-slate-400">
+                    Rp
+                  </span>
                   <input
                     type="text"
                     inputMode="numeric"
                     value={maxBudget === 0 ? '' : maxBudget}
                     placeholder="50000"
                     onChange={(e) => handleCustomChange('max', e.target.value)}
-                    className="ml-1 w-full text-xs font-semibold text-slate-800 focus:outline-none"
+                    className="ml-1 w-full bg-transparent text-xs font-semibold text-[#111827] focus:outline-none dark:text-slate-100"
                   />
                 </div>
               </div>
@@ -222,9 +246,9 @@ export default function ExploreView({
                 onChange={(e) => handleCustomChange('max', e.target.value)}
                 className="h-1.5 w-full cursor-pointer accent-[#EE4D2D]"
               />
-              <div className="mt-1 flex justify-between text-[11px] text-slate-500">
+              <div className="mt-1 flex justify-between text-[11px] text-[#6B7280] dark:text-slate-400">
                 <span>Rp5.000</span>
-                <span className="font-semibold text-slate-700">
+                <span className="font-semibold text-[#111827] dark:text-slate-200">
                   Budget: {formatRupiah(minBudget)} – {formatRupiah(maxBudget)}
                 </span>
                 <span>Rp50.000</span>
@@ -239,25 +263,25 @@ export default function ExploreView({
         {/* Section Heading */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-[15px] font-bold text-slate-900">
+            <h1 className="text-[15px] font-bold text-[#111827] dark:text-slate-100">
               Restoran Terdekat & Promo Transparan
             </h1>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#6B7280] dark:text-slate-400">
               Batas maksimal diskon ditampilkan jelas sejak awal
             </p>
           </div>
-          <span className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 shadow-2xs">
+          <span className="rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-[#6B7280] shadow-2xs dark:bg-slate-800 dark:text-slate-300">
             {filteredRestaurants.length} resto
           </span>
         </div>
 
-        {/* Restaurant Cards (Strict: gap-3/gap-4, p-4, max 3 type levels) */}
+        {/* Restaurant Cards (Strict: gap-3, p-4, rounded-xl, max 3 type levels) */}
         {filteredRestaurants.length === 0 ? (
-          <div className="rounded-2xl bg-white p-6 text-center shadow-xs">
-            <p className="text-[15px] font-bold text-slate-900">
+          <div className="rounded-xl bg-white p-6 text-center shadow-xs dark:bg-slate-900">
+            <p className="text-[15px] font-bold text-[#111827] dark:text-slate-100">
               Belum ada menu sesuai budget
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[#6B7280] dark:text-slate-400">
               Coba naikkan batas harga maksimal atau hapus kata kunci pencarian.
             </p>
             <button
@@ -280,32 +304,31 @@ export default function ExploreView({
                   key={resto.id}
                   type="button"
                   onClick={() => onSelectRestaurant(resto.id)}
-                  className="group w-full rounded-xl border border-slate-100 bg-white p-4 text-left shadow-xs transition hover:border-[#EE4D2D]/30 hover:shadow-sm active:scale-[0.99]"
+                  className="group w-full rounded-xl border border-slate-100 bg-white p-4 text-left shadow-xs transition hover:border-[#EE4D2D]/35 hover:shadow-sm active:scale-[0.99] dark:border-slate-800 dark:bg-slate-900"
                 >
                   <div className="flex items-start gap-3.5">
-                    {/* Appetizing Food Avatar */}
-                    <div
-                      className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl shadow-inner"
-                      style={{ backgroundColor: resto.theme.bg }}
-                    >
-                      <span role="img" aria-label={resto.category}>
-                        {resto.theme.emoji}
-                      </span>
-                    </div>
+                    {/* Food Photo Thumbnail with SVG fallback */}
+                    <FoodThumbnail
+                      src={resto.image}
+                      alt={resto.name}
+                      emoji={resto.theme.emoji}
+                      fallbackBg={resto.theme.bg}
+                      className="h-[72px] w-[72px] rounded-xl ring-1 ring-slate-900/5 dark:ring-white/10"
+                    />
 
                     {/* Details — Max 3 Typography Levels */}
                     <div className="min-w-0 flex-1">
                       {/* Level 1: Judul Tebal */}
                       <div className="flex items-start justify-between gap-2">
-                        <h2 className="truncate text-[15px] font-bold text-slate-900 group-hover:text-[#EE4D2D]">
+                        <h2 className="truncate text-[15px] font-bold text-[#111827] group-hover:text-[#EE4D2D] dark:text-slate-100">
                           {resto.name}
                         </h2>
                         <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#EE4D2D]" />
                       </div>
 
                       {/* Level 3: Ringkas abu-abu */}
-                      <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500">
-                        <span className="inline-flex items-center gap-0.5 font-semibold text-slate-700">
+                      <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#6B7280] dark:text-slate-400">
+                        <span className="inline-flex items-center gap-0.5 font-semibold text-[#111827] dark:text-slate-200">
                           <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                           {resto.rating}
                         </span>
@@ -318,19 +341,19 @@ export default function ExploreView({
                         </span>
                       </div>
 
-                      {/* Level 2: Transparent Promo Label & Starting Price */}
+                      {/* Level 2: Transparent Promo Label */}
                       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1 rounded-lg bg-[#FFF5F2] px-2.5 py-1 text-xs font-bold text-[#EE4D2D]">
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-[#FFF5F2] px-2.5 py-1 text-xs font-bold text-[#EE4D2D] dark:bg-[#EE4D2D]/15 dark:text-[#FF785A]">
                           <Tag className="h-3 w-3" />
                           {resto.promoLabel}
                         </span>
                       </div>
 
                       {/* Level 3: Ongkir & Menu budget match */}
-                      <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
+                      <div className="mt-2 flex items-center justify-between text-xs text-[#6B7280] dark:text-slate-400">
                         <span>
                           Mulai{' '}
-                          <strong className="font-semibold text-slate-700">
+                          <strong className="font-semibold text-[#111827] dark:text-slate-200">
                             {formatRupiah(lowestPrice)}
                           </strong>
                           {isBudgetActive &&
