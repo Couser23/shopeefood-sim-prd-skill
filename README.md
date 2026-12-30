@@ -91,9 +91,9 @@ Aplikasi simulasi ini berjalan di sisi _client_ (React + Vite + Tailwind CSS) me
 
 ### Perbandingan Tampilan (_Screenshot_)
 
-|                   Repo 1 (PRD Only)                   |                Repo 2 (PRD + UX Skill)                |
-| :---------------------------------------------------: | :---------------------------------------------------: |
-| _(Tempel screenshot halaman Checkout Repo 1 di sini)_ | _(Tempel screenshot halaman Checkout Repo 2 di sini)_ |
+| Repo 1 (PRD Only) | Repo 2 (PRD + UX Skill) |
+| :---: | :---: |
+| <img width="320" alt="Checkout Repo 1" src="https://github.com/user-attachments/assets/9817e11b-d07d-401a-8c70-2bbc0eb34529" /> | <img width="320" alt="Checkout Repo 2" src="https://github.com/user-attachments/assets/2a85ac9f-78ad-4ec9-aa57-3c3a6cfab47f" /> |
 
 ---
 
